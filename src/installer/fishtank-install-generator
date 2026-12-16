@@ -1,0 +1,22 @@
+#!/bin/sh
+# Generate no activation or tty override for ordinary Live USB boots.
+set -eu
+set -f
+count=0
+action=
+for item in $(cat /proc/cmdline); do
+    case "$item" in
+        fishtank.action|fishtank.action=*)
+            count=$((count + 1))
+            action=$item
+            ;;
+    esac
+done
+case "$count:$action" in
+    1:fishtank.action=install) unit=fishtank-install.service ;;
+    1:fishtank.action=upgrade) unit=fishtank-upgrade.service ;;
+    *) exit 0 ;;
+esac
+mkdir -p "$1/multi-user.target.wants" "$2"
+ln -s /dev/null "$2/getty@tty1.service"
+ln -s "/etc/systemd/system/$unit" "$1/multi-user.target.wants/$unit"

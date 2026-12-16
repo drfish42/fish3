@@ -1,0 +1,17 @@
+FISH³ INSTALLER USB - START HERE
+
+WARNING - Fresh installation erases one entire internal disk.
+To try Fish³ without installing, use the separate Live USB instead.
+
+Get Marine Aquarium 3 from SereneScreen on another computer.
+Copy the official installer to FISHTANKCFG as MarineAquarium3.exe.
+Supported SHA-256
+e5c3ce07ec40a8a5d946cf2353d607780afb0065276d9ce9f1e45aabb73d0fd5
+Leave license.txt blank for demo mode or add only your own key on one line.
+Never share a used USB image, license file, logs or comparison pictures.
+Eject safely and boot this stick in UEFI mode. Verify the target
+model and capacity. Cancel if unsure. Type ERASE only after backup.
+Remove the USB when installation finishes, then restart.
+Review the license on the installed computer. You may cancel setup.
+Wait for graphics tests to finish. Ctrl+Alt+F opens Fish³ Settings.
+Space opens the aquarium controls. S displays the frame rate.

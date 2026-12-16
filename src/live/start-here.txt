@@ -1,0 +1,70 @@
+FISH³ LIVE USB - START HERE
+
+This USB runs the aquarium. It cannot install Fish³ on an internal disk.
+Get Marine Aquarium 3 from SereneScreen on another computer.
+Copy the official installer to FISHTANKCFG as MarineAquarium3.exe.
+Supported SHA-256
+e5c3ce07ec40a8a5d946cf2353d607780afb0065276d9ce9f1e45aabb73d0fd5
+Leave license.txt blank for demo mode or add only your own key on one line.
+Never share a used USB image, license file, logs or comparison pictures.
+Eject safely, then boot this USB. Review the terms in the official
+installer. You can cancel. A registration key does not grant consent.
+Allow time for automatic graphics tests and several screen restarts.
+
+While the aquarium runs
+  Ctrl+Alt+F     Fish³ Settings, including Restart and Shut down
+  S              show the frame rate
+  Space          MA3's own settings: fish, crystal, sound,
+                 resolution
+  Power button   one short press shuts down cleanly
+
+Nothing on the computer's own disks is changed. To make a
+computer a dedicated aquarium, use the Fish³ installer USB.
+
+If something goes wrong
+  Black screen     choose "Safe mode" in the boot menu
+  Re-test speed    Ctrl+Alt+F, System, Re-test on next start
+  Asked for a log  review fishtank.log privately
+  Compare renders  fish3-baseline-wined3d.png and up to three
+                   fish3-*.png thumbnails beside the log.
+                   Keep these aquarium pictures private.
+
+Manual resolution on a normal monitor
+  Turn off Automatic resolution in Display, save and press
+  Space in the aquarium. If modes are missing, try WineD3D
+  in Graphics and reopen MA3 settings. Fixed modes in
+  settings.ini and rotated panels may restrict the list.
+  Turning off automatic resolution skips the speed comparison.
+  A forced renderer bypasses automatic picture selection.
+
+
+settings.ini in more detail
+---------------------------
+[setup]   Licence and registration, used when MA3 is set up.
+[ma3]     Marine Aquarium 3's own options. Only starting values:
+          what you change later with Space is kept.
+            fish      random16 (16 random fish) or one_each
+            crystal   digital_clock, shown (logo) or hidden
+[fish3]   Fish³'s own options.
+            renderer        auto, wined3d_gl, gallium_nine,
+                            dxvk2, dxvk1. A forced mode that
+                            fails to start falls back to
+                            wined3d_gl.
+            rotation        auto, normal, left, right, inverted
+            resolution      a mode the monitor offers, such as
+                            1920x1080 (turns auto_resolution off)
+            limit_60hz      true runs faster monitors at 60 Hz
+            daily_restart   restart once a day at
+                            daily_restart_time (24-hour HH:MM)
+            time_zone       for daylight saving, e.g.
+                            America/New_York. Leave out to keep
+                            the clock exactly as you set it.
+            display_mask    none or circle (round screen: hides
+                            the corners, round layout). Size and
+                            position are percentages, also in
+                            Settings (Ctrl+Alt+F).
+            performance_logging   optional frame-rate samples in
+                                  fishtank.log
+
+Older settings.ini files with [provisioning] and [preferences]
+sections still work.

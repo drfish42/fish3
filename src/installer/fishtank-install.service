@@ -1,0 +1,19 @@
+[Unit]
+Description=Fishtank dedicated internal installation
+ConditionKernelCommandLine=fishtank.action=install
+After=local-fs.target systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStartPre=-/usr/sbin/modprobe nvme
+ExecStartPre=-/usr/sbin/modprobe ahci
+ExecStartPre=-/usr/sbin/modprobe sdhci_acpi
+ExecStartPre=-/usr/bin/udevadm settle --timeout=15
+ExecStart=/usr/bin/python3 /usr/local/lib/fishtank-installer/install_console.py
+StandardInput=tty
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+PrivateMounts=yes
+TimeoutStartSec=infinity

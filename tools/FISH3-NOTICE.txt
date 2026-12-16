@@ -1,0 +1,12 @@
+Required Notice: Fish³ by drfish42 (https://github.com/drfish42/fish3)
+
+Original Fish³ software
+PolyForm Noncommercial License 1.0.0
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Original Fish³ guides
+Creative Commons Attribution-NonCommercial 4.0 International
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Third-party components retain their respective licenses.
+Marine Aquarium 3 is separately licensed and supplied by the user.

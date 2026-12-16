@@ -23,8 +23,10 @@ python3 -I -B tools/test.py
 
 The installer reads the same preference rules as Live through the `src/installer/deployment_preferences.py` symlink. The tests use fixtures and temporary files. No installation media, registration key, GPU or administrator privileges are needed. The tests do not qualify a bootable image. Avoid running individual appliance services on your workstation.
 
-## Source status
+## Session and installation
 
-This is a partial source snapshot. The complete session, disk writer, boot media assembly, dependency sources and clean build instructions are still being prepared. This checkout cannot produce a USB image yet. Marine Aquarium 3 is supplied separately by the user.
+[Session lifecycle](src/live/session-lifecycle-v4.py) coordinates first setup, display calibration and aquarium restarts. [The supervisor](src/live/session-supervisor-v4.py) manages launch state. [The Installer](src/installer/installation.py) and [disk layout code](src/installer/partitioned_disk.py) implement the dedicated installation. These modules are appliance components. Do not run them against your own disks.
+
+See [build inputs and assembly](BUILD.md) and [third-party sources](sources/README.md). Clean-build qualification is still pending. The private integration environment and Marine Aquarium 3 are excluded.
 
 [Licenses and attribution](LICENSE.md)
