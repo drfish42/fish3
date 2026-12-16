@@ -7,16 +7,24 @@
 
 For example, if a renderer measures 85 FPS with missing textures and fails the picture comparison, a matching renderer at 59 FPS can still win. If the counter supplies too few valid samples, Fish³ keeps the starting resolution.
 
-## Run the tests
+## Browse the source
 
-From the repository root with Python 3.11 or newer, run
+- [Graphics policy](src/live/graphics-policy-v4.py) and [hardware rules](src/live/graphics-policy-v4.json) identify renderer candidates. [Performance reporting](src/live/performance-v4.py) records the results.
+- [Settings](src/live/appliance-settings-v4.py), [clock setup](src/live/clock-wizard-v4.py) and [configuration defaults](src/live/settings.ini) show how the appliance is configured.
+- [Disk selection](src/installer/target_policy.py), [source detection](src/installer/source.py) and [review](src/installer/review.py) cover installation safeguards. [Initial configuration](src/installer/initial_config.py) limits which user files carry over.
+
+## Run the portable tests
+
+Use a Linux checkout with symbolic links enabled and Python 3.11 or newer. From the repository root run
 
 ```sh
-python3 -I -B src/live/test-calibration-v4.py
+python3 -I -B tools/test.py
 ```
 
-[The tests](src/live/test-calibration-v4.py) use synthetic inputs and the Python standard library. They need no graphics hardware, disk access beyond loading the code, or Marine Aquarium installation.
+The installer reads the same preference rules as Live through the `src/installer/deployment_preferences.py` symlink. The tests use fixtures and temporary files. No installation media, registration key, GPU or administrator privileges are needed. The tests do not qualify a bootable image. Avoid running individual appliance services on your workstation.
 
 ## Source status
 
-This first snapshot covers calibration. The session that supplies measurements, image comparison, installer, build instructions and dependency sources are still being prepared. This checkout cannot build a USB image yet. Marine Aquarium 3 is supplied separately by the user.
+This is a partial source snapshot. The complete session, disk writer, boot media assembly, dependency sources and clean build instructions are still being prepared. This checkout cannot produce a USB image yet. Marine Aquarium 3 is supplied separately by the user.
+
+[Licenses and attribution](LICENSE.md)

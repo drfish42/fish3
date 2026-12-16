@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "policy_version": "2026-12-03.7",
+  "notes": "Offline, evidence-ranked renderer policy (Claude, 2026-12-03). Rules are tried in order; the first match wins. Family rules key on the kernel driver plus the GPU codename Mesa itself reports in the OpenGL renderer string (e.g. 'GLK', 'CHV', 'KABINI'), not on guessed PCI tables. Every candidate other than wined3d_gl must also pass hardware device creation and the texture-integrity probe on the actual machine before MA3 uses it. Confidence values: physical_ma3_verified (owner saw correct MA3 on that hardware), observed_defect (owner saw a defect; never chosen automatically), capability_inferred (driver capability suggests it should work; still gated by the probe), unknown. start_max is only where calibration starts (never above the monitor's own mode). Owner 2026-12-03: 4K for every accelerated class so 2560x1440 and similar are tried; the predictive step-down reaches a workable mode within 4 trials. No hardware-specific display rules: calibration only considers modes with the monitor's own shape and skips when that leaves one (SINGLE_MODE), which covers bar panels. Software GL never calibrates.",
+  "engines": {
+    "wined3d_gl": {
+      "label": "Compatibility (OpenGL)",
+      "kind": "wined3d"
+    },
+    "gallium_nine": {
+      "label": "Gallium Nine",
+      "kind": "nine",
+      "file": "nine/d3d9-nine.dll.so"
+    },
+    "dxvk2": {
+      "label": "DXVK 2.6.2 (Vulkan 1.3)",
+      "kind": "dxvk",
+      "version": "2.6.2",
+      "file": "dxvk/d3d9.dll"
+    },
+    "dxvk1": {
+      "label": "DXVK 1.10.3 (Vulkan 1.1)",
+      "kind": "dxvk",
+      "version": "1.10.3",
+      "file": "dxvk-1.10.3/d3d9.dll"
+    }
+  },
+  "aliases": {
+    "dxvk": [
+      "dxvk2",
+      "dxvk1"
+    ]
+  },
+  "vulkan_icds": {
+    "anv": "/usr/share/vulkan/icd.d/intel_icd.json",
+    "hasvk": "/usr/share/vulkan/icd.d/intel_hasvk_icd.json",
+    "radv": "/usr/share/vulkan/icd.d/radeon_icd.json"
+  },
+  "rules": [
+    {
+      "id": "software-gl",
+      "match": {
+        "software_gl": true
+      },
+      "candidates": [
+        {
+          "engine": "wined3d_gl",
+          "confidence": "unknown"
+        }
+      ],
+      "reason": "SOFTWARE_GL",
+      "start_max": [
+        1280,
+        720
+      ],
+      "evidence": "No hardware acceleration detected (llvmpipe/softpipe or no render node). Software Vulkan (lavapipe) is never used."
+    },
+    {
+      "id": "amd-kabini-radeon",
+      "match": {
+        "driver": [
+          "radeon"
+        ],
+        "codename": [
+          "KABINI"
+        ]
+      },
+      "candidates": [
+        {
+          "engine": "gallium_nine",
+          "confidence": "physical_ma3_verified"
+        },
+        {
+          "engine": "wined3d_gl",
+          "confidence": "physical_ma3_verified"
+        }
+      ],
+      "start_max": [
+        3840,
+        2160
+      ],
+      "evidence": "HP t520 (Radeon HD 8400, radeon kernel driver): owner reports correct MA3 on Gallium Nine at about 50 FPS. DXVK needs amdgpu/RADV; the radeon kernel driver has no Vulkan, so it is not a candidate here. 2026-12-03: Nine texture-checked PASS and HUD counter 59.88 FPS at 1680x1050; owner reports 60 FPS at 1920x1200 earlier, so the start cap is 1920x1200 (it was 1920x1080 and skipped 1920x1200)."
+    },
+    {
+      "id": "intel-gemini-lake",
+      "match": {
+        "driver": [
+          "i915",
+          "xe"
+        ],
+        "codename": [
+          "GLK"
+        ]
+      },
+      "vulkan": "anv",
+      "candidates": [
+        {
+          "engine": "dxvk2",
+          "confidence": "capability_inferred"
+        },
+        {
+          "engine": "dxvk1",
+          "confidence": "capability_inferred"
+        },
+        {
+          "engine": "wined3d_gl",
+          "confidence": "physical_ma3_verified"
+        }
+      ],
+      "avoid": [
+        {
+          "engine": "gallium_nine",
+          "confidence": "observed_defect"
+        }
+      ],
+      "start_max": [
+        3840,
+        2160
+      ],
+      "evidence": "HP t430 (UHD Graphics 600, GLK): WineD3D renders correctly, 23.26 FPS at 900x1440 output (experiments/2026-12-03-t430-graphics-performance.md). Gallium Nine lost almost all textures (owner). DXVK 2.6.2 via 32-bit ANV is the first Intel DXVK qualification target; never physically tested yet."
+    },
+    {
+      "id": "intel-gen9-plus",
+      "match": {
+        "driver": [
+          "i915",
+          "xe"
+        ],
+        "codename": [
+          "SKL",
+          "BXT",
+          "APL",
+          "KBL",
+          "AML",
+          "CFL",
+          "WHL",
+          "CML",
+          "CNL",
+          "ICL",
+          "EHL",
+          "JSL",
+          "TGL",
+          "RKL",
+          "ADL",
+          "RPL",
+          "DG1",
+          "DG2",
+          "MTL",
+          "ARL",
+          "LNL",
+          "BMG",
+          "PTL"
+        ]
+      },
+      "vulkan": "anv",
+      "candidates": [
+        {
+          "engine": "dxvk2",
+          "confidence": "capability_inferred"
+        },
+        {
+          "engine": "dxvk1",
+          "confidence": "capability_inferred"
+        },
+        {
+          "engine": "wined3d_gl",
+          "confidence": "capability_inferred"
+        }
+      ],
+      "avoid": [
+        {
+          "engine": "gallium_nine",
+          "confidence": "observed_defect"
+        }
+      ],
+      "start_max": [
+        3840,
+        2160
+      ],
+      "evidence": "Gen9+ Intel uses ANV with Vulkan 1.3. Gallium Nine texture loss was observed on two Intel systems (t430, NUC), so Nine is never chosen automatically on Intel. Owner reported earlier NUC visual defects with Nine/DXVK; the NUC's exact GPU is not yet identified."
+    },
+    {
+      "id": "intel-xe-unlisted",
+      "match": {
+        "driver": [
+          "xe"
+        ]
+      },
+      "vulkan": "anv",
+      "candidates": [
+        {
+          "engine": "dxvk2",
+          "confidence": "capability_inferred"
+        },
+        {
+          "engine": "dxvk1",
+          "confidence": "capability_inferred"
+        },
+        {
+          "engine": "wined3d_gl",
+          "confidence": "capability_inferred"
+        }
+      ],
+      "avoid": [
+        {
+          "engine": "gallium_nine",
+          "confidence": "observed_defect"
+        }
+      ],
+      "start_max": [
+        3840,
+        2160
+      ],
+      "evidence": "The xe kernel driver only supports Gen12 and newer, all with ANV Vulkan 1.3, so an Intel GPU on xe that the codename lists miss still tries texture-checked DXVK."
+    },
+    {
+      "id": "intel-cherry-trail-broadwell",
+      "match": {
+        "driver": [
+          "i915"
+        ],
+        "codename": [
+          "CHV",
+          "BSW",
+          "BDW"
+        ]
+      },
+      "vulkan": "hasvk",
+      "candidates": [
+        {
+          "engine": "dxvk2",
+          "confidence": "capability_inferred"
+        },
+        {
+          "engine": "dxvk1",
+          "confidence": "physical_ma3_verified"
+        },
+        {
+          "engine": "wined3d_gl",
+          "confidence": "physical_ma3_verified"
+        }
+      ],
+      "avoid": [
+        {
+          "engine": "gallium_nine",
+          "confidence": "unknown"
+        }
+      ],
+      "start_max": [
+        3840,
+        2160
+      ],
+      "evidence": "Rock Pi X (Atom x5-Z8350, CHV): WineD3D works, about 42 FPS on the bar display. HASVK exposes Vulkan below 1.3, so DXVK 2.6.2 is ineligible; DXVK 1.10.3 needs Vulkan 1.1, geometryShader and BC textures and is unverified on this hardware. 2026-12-03 Rock Pi X: DXVK 1.10.3 passed the texture probe (25-30 FPS, owner S meter) but WineD3D was faster (~42 FPS). DXVK 2.6.2 is tried with HASVK's Vulkan 1.3 claim (experiment); the speed comparison picks the fastest correct renderer."
+    },
+    {
+      "id": "intel-haswell",
+      "match": {
+        "driver": [
+          "i915"
+        ],
+        "codename": [
+          "HSW"
+        ]
+      },
+      "candidates": [
+        {
+          "engine": "wined3d_gl",
+          "confidence": "physical_ma3_verified"
+        }
+      ],
+      "avoid": [
+        {
+          "engine": "gallium_nine",
+          "confidence": "observed_defect"
+        },
+        {
+          "engine": "dxvk1",
+          "confidence": "observed_defect"
+        }
+      ],
+      "start_max": [
+        3840,
+        2160
+      ],
+      "evidence": "Owner NUC = Intel HD Graphics 4400 (HSW GT2), identified 2026-12-03. WineD3D: 59.99 FPS at 1280x720 (calibration, 40 samples). Owner earlier saw visual defects on this NUC with Gallium Nine and with DXVK, so neither is tried automatically."
+    },
+    {
+      "id": "intel-legacy",
+      "match": {
+        "driver": [
+          "i915"
+        ]
+      },
+      "candidates": [
+        {
+          "engine": "wined3d_gl",
+          "confidence": "capability_inferred"
+        }
+      ],
+      "avoid": [
+        {
+          "engine": "gallium_nine",
+          "confidence": "unknown"
+        }
+      ],
+      "start_max": [
+        3840,
+        2160
+      ],
+      "evidence": "Bay Trail, Haswell and older Intel: no qualified Vulkan path for DXVK 1.10.3 (Vulkan 1.1); conservative WineD3D."
+    },
+    {
+      "id": "amd-amdgpu",
+      "match": {
+        "driver": [
+          "amdgpu"
+        ]
+      },
+      "vulkan": "radv",
+      "candidates": [
+        {
+          "engine": "dxvk2",
+          "confidence": "capability_inferred"
+        },
+        {
+          "engine": "gallium_nine",
+          "confidence": "capability_inferred"
+        },
+        {
+          "engine": "wined3d_gl",
+          "confidence": "capability_inferred"
+        }
+      ],
+      "start_max": [
+        3840,
+        2160
+      ],
+      "evidence": "AMD on amdgpu has RADV (Vulkan 1.3 on GCN and newer). Not physically verified with MA3."
+    },
+    {
+      "id": "amd-radeon-other",
+      "match": {
+        "driver": [
+          "radeon"
+        ]
+      },
+      "candidates": [
+        {
+          "engine": "gallium_nine",
+          "confidence": "capability_inferred"
+        },
+        {
+          "engine": "wined3d_gl",
+          "confidence": "capability_inferred"
+        }
+      ],
+      "start_max": [
+        3840,
+        2160
+      ],
+      "evidence": "Other AMD on the radeon kernel driver: no Vulkan; Gallium Nine is mature on radeonsi/r600 but unverified with MA3 here."
+    },
+    {
+      "id": "nvidia",
+      "match": {
+        "driver": [
+          "nouveau",
+          "nvidia"
+        ]
+      },
+      "candidates": [
+        {
+          "engine": "wined3d_gl",
+          "confidence": "unknown"
+        }
+      ],
+      "start_max": [
+        3840,
+        2160
+      ],
+      "evidence": "Proprietary NVIDIA is not shipped and NVK/nouveau Vulkan is not qualified; WineD3D on hardware OpenGL only."
+    },
+    {
+      "id": "unknown",
+      "match": {},
+      "candidates": [
+        {
+          "engine": "wined3d_gl",
+          "confidence": "unknown"
+        }
+      ],
+      "start_max": [
+        3840,
+        2160
+      ],
+      "evidence": "Unrecognised hardware: safe WineD3D baseline."
+    }
+  ]
+}
