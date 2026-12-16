@@ -7,8 +7,14 @@ Supported SHA-256
 e5c3ce07ec40a8a5d946cf2353d607780afb0065276d9ce9f1e45aabb73d0fd5
 Leave license.txt blank for demo mode or add only your own key on one line.
 Never share a used USB image, license file, logs or comparison pictures.
-Eject safely, then boot this USB. Review the terms in the official
-installer. You can cancel. A registration key does not grant consent.
+
+Before booting, open settings.ini on FISHTANKCFG.
+Under [setup], leave accept_eula=false to review the terms at first
+aquarium setup. A registration key is separate from consent.
+Only if you have read and agree to the Marine Aquarium 3 license,
+change that line to accept_eula=true and save the file.
+With that setting and automatic USB boot, Live can start without
+a mouse or keyboard. Eject safely, then boot this USB.
 Allow time for automatic graphics tests and several screen restarts.
 
 While the aquarium runs

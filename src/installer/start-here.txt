@@ -9,9 +9,17 @@ Supported SHA-256
 e5c3ce07ec40a8a5d946cf2353d607780afb0065276d9ce9f1e45aabb73d0fd5
 Leave license.txt blank for demo mode or add only your own key on one line.
 Never share a used USB image, license file, logs or comparison pictures.
+
+Before booting, open settings.ini on FISHTANKCFG.
+Under [setup], leave accept_eula=false to review the terms at first
+aquarium setup. A registration key is separate from consent.
+Only if you have read and agree to the Marine Aquarium 3 license,
+change that line to accept_eula=true and save the file.
+This allows the installed aquarium to start without a mouse or
+keyboard. You still need a keyboard for disk installation.
+
 Eject safely and boot this stick in UEFI mode. Verify the target
 model and capacity. Cancel if unsure. Type ERASE only after backup.
 Remove the USB when installation finishes, then restart.
-Review the license on the installed computer. You may cancel setup.
 Wait for graphics tests to finish. Ctrl+Alt+F opens Fish³ Settings.
 Space opens the aquarium controls. S displays the frame rate.

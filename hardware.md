@@ -1,6 +1,6 @@
 # Hardware and buying tips
 
-Start with a spare 64-bit x86 computer and a USB keyboard. Try Live with the screen and cable you plan to keep. Graphics performance depends on the machine, chosen mode and number of fish.
+Start with a spare 64-bit x86 computer. Live can [start without a mouse or keyboard](setup.md#choose-how-to-accept-the-license-before-booting) if USB boot is automatic. Keep a keyboard handy for firmware setup and disk installation. Try Live with the screen and cable you plan to keep. Graphics performance depends on the machine, chosen mode and number of fish.
 
 | System | Role | Earlier Live visual check |
 | --- | --- | --- |
