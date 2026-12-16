@@ -1,0 +1,23 @@
+# Local media, proprietary inputs and configuration
+*.[iI][mM][gG]
+*.iso
+*.ext4
+*.squashfs
+*.zip
+*.exe
+*.EXE
+*.scr
+*.SCR
+license.txt
+settings.ini
+FISHTANKCFG/
+*.log
+*.csv
+*.reg
+.wine/
+.env
+.env.*
+*.key
+*.pem
+__pycache__/
+*.pyc
