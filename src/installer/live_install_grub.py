@@ -131,37 +131,40 @@ def theme(fonts, timeout_text=INSTALL_TIMEOUT, items=2, wait_text=WAIT_TEXT):
     def font(role):
         name = fonts.get(role)
         return f'"{name}"' if name else '"Unknown Regular 16"'
+    # At 480 px high the logo, title and three-row menu end at 162,
+    # 228 and 396 px. Leave both footer lines clear even before timeout.
+    row, spacing, padding = 40, 8, 12
     return f"""# Fish3 installer boot menu (navy and brass); the name is the title.png image
 title-text: ""
 desktop-color: "#0E1A2B"
 terminal-font: {font("small")}
 
 + image {{
-    left = 50%-100
-    top = 10%
-    width = 200
-    height = 192
+    left = 50%-80
+    top = 25%-112
+    width = 160
+    height = 154
     file = "logo.png"
 }}
 + image {{
     left = 50%-224
-    top = 10%+210
+    top = 40%-22
     width = 447
     height = 58
     file = "title.png"
 }}
 + boot_menu {{
     left = 50%-300
-    top = 10%+290
+    top = 50%-4
     width = 600
-    height = {items * 66 + 18}
+    height = {items * row + (items - 1) * spacing + 2 * padding}
     item_font = {font("item")}
     selected_item_font = {font("item")}
     item_color = "#EDE6D6"
     selected_item_color = "#0E1A2B"
-    item_height = 52
-    item_padding = 18
-    item_spacing = 14
+    item_height = {row}
+    item_padding = {padding}
+    item_spacing = {spacing}
     selected_item_pixmap_style = "sel_*.png"
     scrollbar = false
 }}

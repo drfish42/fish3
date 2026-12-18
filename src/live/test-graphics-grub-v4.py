@@ -1,6 +1,7 @@
 import importlib.util
 from pathlib import Path
 import unittest
+import re
 spec = importlib.util.spec_from_file_location("grub_graphics", Path(__file__).with_name("graphics-grub-v4.py"))
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
@@ -63,8 +64,28 @@ class Test(unittest.TestCase):
 
     def test_theme_for_live(self):
         text = m._installer_theme()({"item": "DejaVu Sans Regular 26"}, m.LIVE_TIMEOUT, items=3)
-        self.assertIn("height = 216", text)
         self.assertIn("Nothing on this computer", text)
+
+    def test_menu_and_footer_clearance(self):
+        theme = m._installer_theme()
+        for count, text in [(2, theme({})), (3, theme({}, m.LIVE_TIMEOUT, items=3))]:
+            blocks = [dict(re.findall(r"^ +([a-z_]+) = (.+)$", part, re.M))
+                      for part in text.split("\n+ ")[1:]]
+            self.assertEqual(len(blocks), 5)
+            menu = blocks[2]
+            row = int(menu["item_height"])
+            gap = int(menu["item_spacing"])
+            padding = int(menu["item_padding"])
+            self.assertGreaterEqual(int(menu["height"]), count * row + (count - 1) * gap + 2 * padding)
+            for height in (480, 600, 720, 768, 800, 900, 1024, 1080, 1200, 1920, 2160):
+                with self.subTest(items=count, height=height):
+                    bottom = 0
+                    for block in blocks:
+                        percentage, offset = block["top"].split("%")
+                        top = height * int(percentage) // 100 + int(offset or 0)
+                        self.assertGreaterEqual(top - bottom, 5, block)
+                        bottom = top + int(block["height"])
+                    self.assertLessEqual(bottom, height)
 
 
 if __name__ == "__main__":
