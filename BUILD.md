@@ -1,25 +1,64 @@
-# Building and reviewing Fish³
+# Build Live and Installer from source
 
-The two USB products share a Debian base, a prepared Wine prefix and a graphics overlay. Live has no disk installer in its boot menu. Installer adds a separate boot environment and a disk writer. The user supplies Marine Aquarium 3 after imaging the USB. A build does not need the application or a registration key.
+You can assemble both USB images without a previous image, a Wine prefix, a registration key or Marine Aquarium 3. The build uses public Debian repositories, Docker Hub and upstream graphics releases. It needs network access during provisioning. Wine preparation runs in a guest without a network device.
 
-## Check a checkout first
+**Keep outputs private until qualification and [redistribution review](sources/README.md) are complete.** The intermediate Debian ISO starts a maintenance session. Never distribute it or write it to a USB stick. Live and Installer are separate final products. Only Installer includes a disk writer.
 
-Use a Linux filesystem with symlinks and Python 3.11 or newer. Run `python3 -I -B tools/test.py`. These tests use temporary fixtures. They cannot establish bootability, graphics quality or disk safety on hardware.
+## Start in a disposable VM
 
-## Inputs to the assembly recipe
+Use a fresh x86-64 Linux VM with Bash, Git, Python 3.11 or later, GNU coreutils, tar, util-linux, sudo and local rootful Docker. Run the commands as a regular user with Docker access and sudo privileges. The base recipe uses privileged mounts and a chroot inside this VM. Use a trusted checkout, no personal files, no host shares and no physical disks passed through. A container alone does not isolate privileged base creation.
 
-[tools/assemble.sh](tools/assemble.sh) documents the image-producing steps separately from qualification. It is an engineering recipe under review. A fresh end-to-end build from this repository has yet to pass qualification. The current package indexes, filesystem timestamps, identifiers and Wine state can change the output. Treat every new output as unqualified.
+Use a Linux filesystem that supports symlinks, hard links and extended attributes. Allow at least 110 GB free across the working area and Docker storage, with room for the base, both images, temporary copies and logs. The assembly wrapper requires more than 65 GB free on the output filesystem after base creation. Give Docker room for a 3 GiB container. QEMU uses software emulation.
 
-Use a disposable x86-64 Debian 13 build environment. Never attach a physical target disk. Keep the source read-only. The scripts use fixed paths for disposable filesystems. Run them only in the isolated environments described here.
+```bash
+set -euo pipefail
+git clone https://github.com/drfish42/fish3.git
+cd fish3
+git rev-parse HEAD
+test -z "$(git status --porcelain)"
+test -L src/installer/deployment_preferences.py
+python3 -I -B tools/test.py
+rev=$(git rev-parse HEAD | cut -c1-12)
+work=$(mktemp -d "$HOME/fish3-build.XXXXXXXX")
+```
 
-1. **Base.** [build.sh](src/live/build.sh) is the historical base recipe. It needs live-build, root and mount support in a disposable VM. It enables i386 for Wine, configures automatic login and produces a hybrid ISO. The base alone includes a maintenance session and is unsuitable for distribution. Preserve the ISO as `/release/live-image-amd64.hybrid.iso` with a relative `SHA256SUMS` alongside it. Check the boot layout and package versions before reuse.
-2. **Wine.** In a clean offline guest matching the base, use the `aquarium` account (UID and GID 1000) with an X11 display. Install util-linux and e2fsprogs. As root create an empty directory at `/home/aquarium/.local/share/fishtank-squared` and mount a fresh tmpfs there with `size=2g,uid=1000,gid=1000,mode=0700`. As aquarium, from the checkout, run `bash tools/prepare-state.sh /tmp/wine-prepared.ext4` with a new output path on a filesystem that supports hard links. [The helper](tools/prepare-state.sh) runs [Wine preparation](src/live/prepare-wine-prefix.sh) for both architectures, checks the core files and creates a 2 GiB ext4 persistence image. It checks the filesystem and reads back the configuration and marker. Inspect the state, registry and free space before copying the file to the Live assembly input directory. Never reuse a booted USB partition or personal Wine prefix. Testing this step alone does not qualify either finished USB image.
-3. **Graphics.** [graphics-payload-v4.sh](src/live/graphics-payload-v4.sh) takes a fresh output path, the Live source directory and the base release directory. Use a fresh Debian 13 builder with curl, CA certificates, binutils, i686 MinGW, xorriso and squashfs-tools. Check the upstream archive pins, packaged notices and Debian dependency versions. Supply only this output under `/graphics`. Reject additional files, tester executables, symlinks or credential material before trusting its checksum list.
-4. **Live.** In a new Debian 13 Docker container mount this checkout's `src` at `/src` and `tools` at `/tools`. Mount the release, graphics and input directories read-only at `/release`, `/graphics` and `/input`. Use an empty writable `/output`. Provide independently verified lowercase SHA-256 values in `ISO_SHA256`, `GRAPHICS_SHA256` (for the graphics SHA256SUMS file) and `STATE_SHA256` (for `/input/wine-prepared.ext4`). Run `bash /tools/assemble.sh live "$SHORT"` with a twelve-character lowercase hexadecimal source revision. This step uses APT, chroot and disposable unpacked filesystems. It needs no host devices.
-5. **Installer.** Use a separate container and empty output. Supply a verified, pristine, never-booted Live IMG as `/input/live.img` and its `LIVE_SHA256` instead of the Wine state. Retain the base ISO and graphics pins. Run `bash /tools/assemble.sh installer "$SHORT"`. The packaging path calls the installed appliance script with package-only mode. Its other branches are private VM test entry points with separate dependencies.
+Use a new working directory for every attempt. Keep it outside the checkout. Avoid colons in paths because Docker interprets them as mount separators.
+
+## Build the Debian base
+
+```bash
+bash tools/build-base.sh "$work/base"
+(cd "$work/base/transfer" && sha256sum -c SHA256SUMS)
+```
+
+[The base helper](tools/build-base.sh) exports a clean Debian 13 container and runs [live-build](src/live/build.sh) inside a private mount and PID namespace. It verifies the generated ISO. If the build fails, read `$work/base/build.log` before disposing of the VM.
+
+You may move the assembly step to a second clean VM with the same checkout. Transfer only `live-image-amd64.hybrid.iso` and `SHA256SUMS` from the transfer directory. Compare the destination ISO hash with the original recorded independently. A checksum file from an untrusted source cannot authenticate the ISO.
+
+## Assemble the two products
+
+In the same shell, run
+
+```bash
+bash tools/build-pair.sh "$work/base/transfer" "$work/images" "$rev" 2>&1 | tee "$work/assembly.log"
+(cd "$work/images" && sha256sum -c SHA256SUMS)
+```
+
+[The pair helper](tools/build-pair.sh) first verifies the ISO. It stages [graphics](src/live/graphics-payload-v4.sh) using pinned upstream archive hashes, then provisions a fresh Debian guest with 32-bit and 64-bit Wine. Inside QEMU, [state preparation](tools/prepare-state.sh) starts as the unprivileged aquarium user on an empty tmpfs. The helper checks the 2 GiB ext4 filesystem before using it.
+
+[Assembly](tools/assemble.sh) builds Live first. Strict filesystem extraction needs the MKNOD, SETFCAP and FSETID capabilities in that container. A second container receives the new, hashed Live IMG read-only and creates Installer. Keep the capability limits, integrity checks and separate empty outputs intact.
+
+| Product | Output under `$work/images` | Purpose |
+| --- | --- | --- |
+| Live | `live/fish3-live-<revision>.img` and `.zip` | USB aquarium, no disk installer |
+| Installer | `installer/fish3-installer-<revision>.img` and `.zip` | Dedicated installation that erases a selected disk |
+
+Keep the Git revision, builder image ID, package versions and input hashes from the logs. Debian indexes and container tags change. The recipe uses Wine `10.0~repack-6` and Mesa `25.0.7-2+deb13u1` for the preparation guest. If a pin becomes unavailable, restore the matching package set or review and requalify a version change. Keep APT authentication enabled.
+
+The [RC 1 inventory](sources/README.md) describes the original downloads. It is not a frozen build mirror. Package updates, timestamps, filesystem identifiers and new Wine state can change the output. Use the new checksums for a local build. The RC 1 checksums apply only to the original assets.
 
 ## Before releasing any build
 
-Check the actual inputs against the [source inventory](sources/README.md). Rebuild with pinned package snapshots and toolchain, compare the resulting contents, and document differences. Inspect the nested filesystems, registry, boot archives, firmware, notices and writable space. Include applicable licenses, attribution and corresponding source with distribution.
+Check the actual inputs against the [source inventory](sources/README.md). Rebuild with pinned package snapshots and toolchain, compare the resulting contents and document differences. Inspect the nested filesystems, registry, boot archives, firmware, notices and writable space. Include applicable licenses, attribution and corresponding source with distribution.
 
 Use disposable virtual disks to test both firmware paths, missing and incorrect user inputs, cancellation, explicit consent, moving aquarium frames, retained settings, network isolation and shutdown. Check that Live leaves internal disks unchanged. Test Installer refusal, source exclusion, target identification, readback and two boots without the USB. Preserve recovery checks. Keep test fixtures separate from release bytes. Verify the original raw images and extract the standard ZIPs with two readers. An assembly marker alone never qualifies a release.

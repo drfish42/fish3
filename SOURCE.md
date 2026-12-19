@@ -27,6 +27,6 @@ The installer reads the same preference rules as Live through the `src/installer
 
 [Session lifecycle](src/live/session-lifecycle-v4.py) coordinates first setup, display calibration and aquarium restarts. [The supervisor](src/live/session-supervisor-v4.py) manages launch state. [The Installer](src/installer/installation.py) and [disk layout code](src/installer/partitioned_disk.py) implement the dedicated installation. These modules are appliance components. Do not run them against your own disks.
 
-See [build inputs and assembly](BUILD.md) and [third-party sources](sources/README.md). Clean-build qualification is still pending. The private integration environment and Marine Aquarium 3 are excluded.
+See [build inputs and assembly](BUILD.md) and [third-party sources](sources/README.md). Build in a fresh disposable Linux VM. Assembly and USB qualification are separate steps. The build requires neither an existing Wine prefix nor Marine Aquarium 3.
 
 [Licenses and attribution](LICENSE.md)
