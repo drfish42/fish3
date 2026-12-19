@@ -102,8 +102,14 @@ run_wine_stage wine32 timeout --kill-after=10 90 wine "$WINEPREFIX/drive_c/windo
 report INSTALL_WINE32_VERIFY_PASS
 stage=ORIGINAL_INSTALLER
 report INSTALL_ORIGINAL_INSTALLER_STARTED
+# The offline appliance never uses desktop launchers. Keep Wine's menu
+# builder from inspecting shortcuts while Inno writes www.SereneScreen.com.url.
+# /NOICONS only requests no Start menu group when the installer supports it.
+# Keep error dialogs and installer return codes intact in both consent paths.
+setup_args=( "$tmp/MarineAquarium3.exe" /SP- /NOICONS /NORESTART )
+export WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe="
 if [[ ${FISHTANK_NATIVE_SETUP:-0} == 1 ]]; then
-    if run_wine_stage installer wine "$tmp/MarineAquarium3.exe" /SP- /NORESTART; then
+    if run_wine_stage installer wine "${setup_args[@]}"; then
         :
     else
         installer_rc=$?
@@ -114,8 +120,9 @@ if [[ ${FISHTANK_NATIVE_SETUP:-0} == 1 ]]; then
         exit "$installer_rc"
     fi
 else
-    run_wine_stage installer timeout --kill-after=15 360 wine "$tmp/MarineAquarium3.exe" /SP- /VERYSILENT /NORESTART
+    run_wine_stage installer timeout --kill-after=15 360 wine "${setup_args[@]}" /VERYSILENT
 fi
+export WINEDLLOVERRIDES="mscoree,mshtml="
 stage=SCR_VERIFY
 scr=$(find "$WINEPREFIX/drive_c" -iname MarineAquarium3.scr -type f -print -quit)
 [[ -n "$scr" && -s "$scr" ]]
