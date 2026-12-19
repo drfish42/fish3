@@ -1,6 +1,6 @@
 # Third-party source inventory
 
-This inventory describes a test pair. Confirm it against the shipped version before using it for redistribution.
+The build logs for Live `eedf9eaa36e6` and Installer `4f5b772c54ea` contain [1,467 distinct package records](packages.tsv). Their 451 source package and version pairs match this inventory. Recheck it for any new build.
 
 [Debian files](debian-files.tsv) lists source package, source version, filename, byte count and SHA-256 in tab-separated columns without a header. It includes build tools. The same file may be referenced by more than one source record. The 451 versions correspond to 1,447 distinct files. The two planned tar files are independent archives. Extract both into the same new directory and run `python3 -I -B tools/check_sources.py DIRECTORY` from the checkout. This checks content against the inventory, without running package code.
 
