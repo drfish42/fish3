@@ -14,3 +14,16 @@ For either image, copy the [Marine Aquarium 3 installer](https://www.serenescree
 **Want to start without a mouse or keyboard?** If you’ve read and agree to the Marine Aquarium 3 license, set `accept_eula=true` under `[setup]` in `settings.ini` before booting. This works for Live with automatic USB boot and for the aquarium after installation.
 
 [Setup guide](setup.md) · [Hardware](hardware.md) · [Source](SOURCE.md) · [License](LICENSE.md)
+
+## Screenshots
+
+[Browse the full gallery](screenshots/) or open an individual 1024×768 screenshot.
+
+| Screen | What to look for |
+| --- | --- |
+| [Marine Aquarium 3](screenshots/marine-aquarium-3.jpg) | The aquarium running in demo mode with the clock etched into the crystal. |
+| [Graphics test results](screenshots/graphics.png) | In this example, Fish³ rejects the fastest renderer because it draws the scene incorrectly. |
+| [Disk selection](screenshots/disks.png) · [Final check](screenshots/confirm.png) | The installer lists eligible drives and asks you to confirm the disk before erasing it. |
+| [Startup clock](screenshots/clock.png) · [Set the clock](screenshots/set-clock.png) | Watch the countdown or set the date and time offline. |
+| [Display](screenshots/display.png) · [Aquarium](screenshots/aquarium-settings.png) | Rotate a bar display, mask a round screen or schedule a nightly restart. |
+| [System](screenshots/system.png) | Run the graphics tests again on the next start, restart the PC or shut it down. |
