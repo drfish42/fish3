@@ -4,7 +4,7 @@
 
 [![Marine Aquarium 3](marine-aquarium-3.jpg)](marine-aquarium-3.jpg)
 
-**[Marine Aquarium 3](marine-aquarium-3.jpg)** — Fish swim past the crystal clock in the Marine Aquarium 3 demo. This 1024×768 crop comes from a running test system. [Marine Aquarium 3](https://www.serenescreen.com/) is supplied separately. Its artwork is [separately licensed](../LICENSE.md#separate-works).
+**[Marine Aquarium 3](marine-aquarium-3.jpg)** — Fish swim past the crystal clock in this demo session, captured at 1024×768 on Fish³ Live. [Marine Aquarium 3](https://www.serenescreen.com/) is supplied separately. Its artwork is [separately licensed](../LICENSE.md#separate-works).
 
 ## Graphics and display
 
