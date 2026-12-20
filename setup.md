@@ -6,7 +6,7 @@ Choose **Live** to run from USB without changing internal disks. Choose **Instal
 
 1. Download `fish3-live.zip` or `fish3-installer.zip` and `SHA256SUMS` from the same [release](https://github.com/drfish42/fish3/releases). GitHub’s **Code** menu downloads source files.
 2. In PowerShell, run `Get-FileHash .\fish3-live.zip -Algorithm SHA256` in the download folder. Substitute the Installer filename if needed. Compare the full hash with the matching line in `SHA256SUMS`. Extract the ZIP and repeat with the exact IMG filename. Stop on any mismatch.
-3. Write the extracted IMG to a spare USB stick with a disk imaging tool. **This erases the stick.** Check the target carefully. Copying the IMG as a file won’t make the stick bootable.
+3. On Windows, open [Rufus](https://rufus.ie/). Under **Device**, choose your spare USB stick. Click **SELECT** and open the extracted `.img` file. **This erases the entire USB stick.** Double-check the device, then click **START**. If Rufus offers a choice, select **Write in DD Image mode**. Rufus may write the image directly without asking. Copying the file to the stick won’t make it bootable.
 4. Reconnect the stick. Cancel any Windows prompt to format a partition. Open **FISHTANKCFG** and look for **START HERE.txt**.
 
 ## Add Marine Aquarium 3
