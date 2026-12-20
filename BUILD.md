@@ -55,7 +55,7 @@ bash tools/build-pair.sh "$work/base/transfer" "$work/images" "$rev" 2>&1 | tee 
 
 Keep the Git revision, builder image ID, package versions and input hashes from the logs. Debian indexes and container tags change. The recipe uses Wine `10.0~repack-6` and Mesa `25.0.7-2+deb13u1` for the preparation guest. If a pin becomes unavailable, restore the matching package set or review and requalify a version change. Keep APT authentication enabled.
 
-The [RC 1 inventory](sources/README.md) describes the original downloads. It is not a frozen build mirror. Package updates, timestamps, filesystem identifiers and new Wine state can change the output. Use the new checksums for a local build. The RC 1 checksums apply only to the original assets.
+The [RC 2 inventory](sources/README.md) describes the RC 2 downloads. It is not a frozen build mirror. Package updates, timestamps, filesystem identifiers and new Wine state can change the output. Use the new checksums for a local build. The RC 2 checksums apply only to those assets.
 
 ## Before releasing any build
 

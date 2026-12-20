@@ -65,9 +65,6 @@ binutils	2.44-3	binutils_2.44-3.dsc	11429	5abd1ae1adb61fd8ecbadfdc16668738668e81
 binutils	2.44-3	binutils_2.44.orig.tar.xz	27504768	c41a0272424f41bb01bf828e7ffef1b2d59d1788064fd6b5f1d971717e9320b8
 binutils-mingw-w64	12	binutils-mingw-w64_12.dsc	1974	801810fdb69e7abf8be6f1b6ccd9bf4a1a59bc287a841e16e9c03970e1cbf3dd
 binutils-mingw-w64	12	binutils-mingw-w64_12.tar.xz	10068	999da351ad946a2ddaf26b1c9911206895485c9b5c2b3c40e236b4844c929981
-bluez-firmware	1.2-13	bluez-firmware_1.2-13.debian.tar.xz	131496	9a533100998bdbcda7bc8818c57f3faa19ea4738f753abaf13b6bc86744a03cc
-bluez-firmware	1.2-13	bluez-firmware_1.2-13.dsc	1975	9ccb29c7ea5faab377d9547ee8902579eb27b7910e84ceba4091f82a4e876b09
-bluez-firmware	1.2-13	bluez-firmware_1.2.orig.tar.gz	370623	b6119e118fabc6bd34584afcbe6fff00a44caeb64152b02ed57c6fba9fd99eec
 brltty	6.7-3.1+deb13u5	brltty_6.7-3.1+deb13u5.debian.tar.xz	41716	af1eb9193066b369d8eb2c522940e79d31ff9932fd355a92f376bd619b56375b
 brltty	6.7-3.1+deb13u5	brltty_6.7-3.1+deb13u5.dsc	3342	092b7c78086dea00fd7819f792c1a95109571b81ca3fe4be433c1b7f463b34dc
 brltty	6.7-3.1+deb13u5	brltty_6.7.orig.tar.xz	4203104	e2e49bc8ef4be1b0f02f9879464179a8633d938b779935d1de10c5d8e1ae0f68
@@ -134,9 +131,6 @@ curl	8.14.1-2+deb13u7	curl_8.14.1.orig.tar.gz.asc	488	39cc2ec8ddc39d04e3e7101bbe
 cyrus-sasl2	2.1.28+dfsg1-9	cyrus-sasl2_2.1.28+dfsg1-9.debian.tar.xz	99180	8215afa01ee2907da0a650bfa6b9cf0fae12f2611a098eedd853b5e71adf6623
 cyrus-sasl2	2.1.28+dfsg1-9	cyrus-sasl2_2.1.28+dfsg1-9.dsc	3306	179cda376ee9f9a54098f902174299dd183ae78c703f72b86bd4c3297db4c153
 cyrus-sasl2	2.1.28+dfsg1-9	cyrus-sasl2_2.1.28+dfsg1.orig.tar.xz	794540	e796a5d85d1a85e1b433d43504e467f9075c7ebc0b45730a3996cf11b1deada4
-dahdi-firmware	2.11.1.0.20170917-3	dahdi-firmware_2.11.1.0.20170917-3.debian.tar.xz	176864	74f5e4ba885e8089eb1ed96b6f3661def08e1f7cfe62b075f01f4ea6702d00f7
-dahdi-firmware	2.11.1.0.20170917-3	dahdi-firmware_2.11.1.0.20170917-3.dsc	2125	cdf22564522b9d624609707d2ea92096f64939285e19fa8ee14a8f65f3f9950a
-dahdi-firmware	2.11.1.0.20170917-3	dahdi-firmware_2.11.1.0.20170917.orig.tar.gz	1786558	03023dde29bfcb848ead5d9272c857288155d6d69e4383b82eb3feca115b7036
 dash	0.5.12-12	dash_0.5.12-12.debian.tar.xz	47300	a278acb5d9a1f5d9a086d36a547287cbf3105b8f33c0e62d86d264decf5ba1ad
 dash	0.5.12-12	dash_0.5.12-12.dsc	1460	589efc4d87a4ae4745c273bdb33198d7c4f28a71736a8ece81d3677cf9c6e5ce
 dash	0.5.12-12	dash_0.5.12.orig.tar.gz	246054	6a474ac46e8b0b32916c4c60df694c82058d3297d8b385b74508030ca4a8f28a
@@ -1197,6 +1191,10 @@ shadow	1:4.17.4-2	shadow_4.17.4-2.debian.tar.xz	167792	97eaf0b3682a8a1a1ae6e4c4f
 shadow	1:4.17.4-2	shadow_4.17.4-2.dsc	2851	920de0d3be5303f2c0511d5531c1815abc258b15af8f9c511c8aa6d8e1a91a86
 shadow	1:4.17.4-2	shadow_4.17.4.orig.tar.xz	2326584	554801054694ff7d8a7abdf0d6ece34e2f16e111673cc01b8c9ee1278451181e
 shadow	1:4.17.4-2	shadow_4.17.4.orig.tar.xz.asc	488	82437d2b54790b3a6734c526b757e693cd0c734ec6afd69f9a9cf0eb1dad8dc4
+shadow	1:4.17.5-0+deb13u1	shadow_4.17.5-0+deb13u1.debian.tar.xz	171060	8d337cd156ae632f89d8e58162c96248463fbc698c66b9e2d15ebaaaf9af3797
+shadow	1:4.17.5-0+deb13u1	shadow_4.17.5-0+deb13u1.dsc	2278	dae5ace68b44a9d2cf832c46fcf264cd4a7110be481df2d96eb13408d11c5855
+shadow	1:4.17.5-0+deb13u1	shadow_4.17.5.orig.tar.xz	2329156	6c1aa7a3784221462bb80f959bd72add9109f019fcfbd13062f38226a66f3744
+shadow	1:4.17.5-0+deb13u1	shadow_4.17.5.orig.tar.xz.asc	488	43f094cdf6e11396886b9b054dba2d69b376d31b9daf29703c7f31650e658d06
 shared-mime-info	2.4-5	shared-mime-info_2.4-5.debian.tar.xz	10812	10eceaa29c5927dcc9cc9ba419f7bbdee68542cc5cfb3be15dde3e36735a3206
 shared-mime-info	2.4-5	shared-mime-info_2.4-5.dsc	2237	daadcf9aadf96cb45875856d8046f692d1e563bda5687150d993f9deba274a39
 shared-mime-info	2.4-5	shared-mime-info_2.4.orig.tar.bz2	7096347	32dc32ae39ff1c1bf8434dd3b36770b48538a1772bc0298509d034f057005992

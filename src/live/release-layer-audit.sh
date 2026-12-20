@@ -16,6 +16,10 @@ for pair in filesystem:gut-tux-base zz-fishtank-demo:guest; do
     xorriso -osirrox on -indev "$image" -extract "/live/$layer.squashfs" "$squash"
     cmp "$squash" "$build/${pair#*:}.squashfs"
     unsquashfs -l "$squash" >"$work/files"
+    if grep -Eiq '/(BCM2033-FW[.]bin|BCM2033-MD[.]hex|OCT6104E-256D[.]ima)([.](xz|zst|gz))?$' "$work/files"; then
+        echo "FISH3_EXCLUDED_FIRMWARE_IN_LAYER=$layer" >&2
+        exit 1
+    fi
     if grep -Eiq '/(MarineAquarium[^/]*|ma3[.]exe|ma3[^/]*[.]scr|fishtank[^/]*[.]log|performance[^/]*[.]csv|install-transaction[.]txt|native-installer-completed[.]txt)$' "$work/files"; then
         echo "FISH3_REVIEW_FLAGGED_LAYER=$layer" >&2
         exit 1

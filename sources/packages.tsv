@@ -12,7 +12,6 @@ base	at-spi2-core	2.56.2-1+deb13u2	amd64	at-spi2-core	2.56.2-1+deb13u2
 base	base-files	13.8+deb13u8	amd64	base-files	13.8+deb13u8
 base	base-passwd	3.6.7	amd64	base-passwd	3.6.7
 base	bash	5.2.37-2+b10	amd64	bash	5.2.37-2
-base	bluez-firmware	1.2-13	all	bluez-firmware	1.2-13
 base	bsdutils	1:2.41.5-0+deb13u1	amd64	util-linux	2.41.5-0+deb13u1
 base	busybox	1:1.37.0-6+b9	amd64	busybox	1:1.37.0-6
 base	bzip2	1.0.8-6	amd64	bzip2	1.0.8-6
@@ -25,7 +24,6 @@ base	cpp-14-x86-64-linux-gnu	14.2.0-19	amd64	gcc-14	14.2.0-19
 base	cpp-x86-64-linux-gnu	4:14.2.0-1	amd64	gcc-defaults	1.220
 base	cron	3.0pl1-197	amd64	cron	3.0pl1-197
 base	cron-daemon-common	3.0pl1-197	all	cron	3.0pl1-197
-base	dahdi-firmware-nonfree	2.11.1.0.20170917-3	all	dahdi-firmware	2.11.1.0.20170917-3
 base	dash	0.5.12-12	amd64	dash	0.5.12-12
 base	dbus	1.16.2-2	amd64	dbus	1.16.2-2
 base	dbus-bin	1.16.2-2	amd64	dbus	1.16.2-2
@@ -943,8 +941,8 @@ installer-builder	libbrotli1	1.1.0-2+deb13u1	amd64	brotli	1.1.0-2+deb13u1
 installer-builder	libbsd0	0.12.2-2	amd64	libbsd	0.12.2-2
 installer-builder	libburn4t64	1.5.6-1.1+b1	amd64	libburn	1.5.6-1.1
 installer-builder	libbz2-1.0	1.0.8-6	amd64	bzip2	1.0.8-6
-installer-builder	libc-bin	2.41-12+deb13u5	amd64	glibc	2.41-12+deb13u5
-installer-builder	libc6	2.41-12+deb13u5	amd64	glibc	2.41-12+deb13u5
+installer-builder	libc-bin	2.41-12+deb13u6	amd64	glibc	2.41-12+deb13u6
+installer-builder	libc6	2.41-12+deb13u6	amd64	glibc	2.41-12+deb13u6
 installer-builder	libcacard0	1:2.8.0-3+b2	amd64	libcacard	1:2.8.0-3
 installer-builder	libcairo2	1.18.4-1+b1	amd64	cairo	1.18.4-1
 installer-builder	libcap-ng0	0.8.5-4+b1	amd64	libcap-ng	0.8.5-4
@@ -1098,7 +1096,7 @@ installer-builder	libxss1	1:1.2.3-1+b3	amd64	libxss	1:1.2.3-1
 installer-builder	libxxhash0	0.8.3-2	amd64	xxhash	0.8.3-2
 installer-builder	libzstd1	1.5.7+dfsg-1+deb13u1	amd64	libzstd	1.5.7+dfsg-1+deb13u1
 installer-builder	login	1:4.16.0-2+really2.41.5-0+deb13u1	amd64	util-linux	2.41.5-0+deb13u1
-installer-builder	login.defs	1:4.17.4-2	all	shadow	1:4.17.4-2
+installer-builder	login.defs	1:4.17.5-0+deb13u1	all	shadow	1:4.17.5-0+deb13u1
 installer-builder	logsave	1.47.2-3+b12	amd64	e2fsprogs	1.47.2-3
 installer-builder	mawk	1.3.4.20250131-1	amd64	mawk	1.3.4.20250131-1
 installer-builder	media-types	13.0.0	all	media-types	13.0.0
@@ -1112,7 +1110,7 @@ installer-builder	openssl	3.5.10-1~deb13u1	amd64	openssl	3.5.10-1~deb13u1
 installer-builder	openssl-provider-legacy	3.5.10-1~deb13u1	amd64	openssl	3.5.10-1~deb13u1
 installer-builder	ovmf	2025.02-8+deb13u1	all	edk2	2025.02-8+deb13u1
 installer-builder	ovmf-ia32	2025.02-8+deb13u1	all	edk2	2025.02-8+deb13u1
-installer-builder	passwd	1:4.17.4-2	amd64	shadow	1:4.17.4-2
+installer-builder	passwd	1:4.17.5-0+deb13u1	amd64	shadow	1:4.17.5-0+deb13u1
 installer-builder	perl-base	5.40.1-6+deb13u1	amd64	perl	5.40.1-6+deb13u1
 installer-builder	python3	3.13.5-1	amd64	python3-defaults	3.13.5-1
 installer-builder	python3-minimal	3.13.5-1	amd64	python3-defaults	3.13.5-1
@@ -1364,7 +1362,7 @@ live-builder	libsmartcols1	2.41.5-0+deb13u1	amd64	util-linux	2.41.5-0+deb13u1
 live-builder	libsqlite3-0	3.46.1-7+deb13u2	amd64	sqlite3	3.46.1-7+deb13u2
 live-builder	libss2	1.47.2-3+b12	amd64	e2fsprogs	1.47.2-3
 live-builder	libssh2-1t64	1.11.1-1+deb13u2	amd64	libssh2	1.11.1-1+deb13u2
-live-builder	libssl3t64	3.5.9-1~deb13u1	amd64	openssl	3.5.9-1~deb13u1
+live-builder	libssl3t64	3.5.10-1~deb13u1	amd64	openssl	3.5.10-1~deb13u1
 live-builder	libstdc++6	14.2.0-19	amd64	gcc-14	14.2.0-19
 live-builder	libsystemd-shared	257.13-1~deb13u1	amd64	systemd	257.13-1~deb13u1
 live-builder	libsystemd0	257.13-1~deb13u1	amd64	systemd	257.13-1~deb13u1
@@ -1409,7 +1407,7 @@ live-builder	libxxhash0	0.8.3-2	amd64	xxhash	0.8.3-2
 live-builder	libzstd1	1.5.7+dfsg-1+deb13u1	amd64	libzstd	1.5.7+dfsg-1+deb13u1
 live-builder	linux-libc-dev	6.12.122-1	all	linux	6.12.122-1
 live-builder	login	1:4.16.0-2+really2.41.5-0+deb13u1	amd64	util-linux	2.41.5-0+deb13u1
-live-builder	login.defs	1:4.17.4-2	all	shadow	1:4.17.4-2
+live-builder	login.defs	1:4.17.5-0+deb13u1	all	shadow	1:4.17.5-0+deb13u1
 live-builder	logsave	1.47.2-3+b12	amd64	e2fsprogs	1.47.2-3
 live-builder	mawk	1.3.4.20250131-1	amd64	mawk	1.3.4.20250131-1
 live-builder	media-types	13.0.0	all	media-types	13.0.0
@@ -1420,10 +1418,10 @@ live-builder	mtools	4.0.48-1	amd64	mtools	4.0.48-1
 live-builder	ncurses-base	6.5+20250216-2	all	ncurses	6.5+20250216-2
 live-builder	ncurses-bin	6.5+20250216-2	amd64	ncurses	6.5+20250216-2
 live-builder	netbase	6.5	all	netbase	6.5
-live-builder	openssl-provider-legacy	3.5.9-1~deb13u1	amd64	openssl	3.5.9-1~deb13u1
+live-builder	openssl-provider-legacy	3.5.10-1~deb13u1	amd64	openssl	3.5.10-1~deb13u1
 live-builder	ovmf	2025.02-8+deb13u1	all	edk2	2025.02-8+deb13u1
 live-builder	ovmf-ia32	2025.02-8+deb13u1	all	edk2	2025.02-8+deb13u1
-live-builder	passwd	1:4.17.4-2	amd64	shadow	1:4.17.4-2
+live-builder	passwd	1:4.17.5-0+deb13u1	amd64	shadow	1:4.17.5-0+deb13u1
 live-builder	perl-base	5.40.1-6+deb13u1	amd64	perl	5.40.1-6+deb13u1
 live-builder	python3	3.13.5-1	amd64	python3-defaults	3.13.5-1
 live-builder	python3-minimal	3.13.5-1	amd64	python3-defaults	3.13.5-1

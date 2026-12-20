@@ -1,14 +1,14 @@
 # Third-party source inventory
 
-The build logs for Live `eedf9eaa36e6` and Installer `4f5b772c54ea` contain [1,467 distinct package records](packages.tsv). Their 451 source package and version pairs match this inventory. Recheck it for any new build.
+The build logs for Live `365b1102cb91` and Installer `b0fc17826c40` contain [1,465 distinct package records](packages.tsv). Their 450 source package and version pairs match this inventory. Recheck it for any new build.
 
-[Debian files](debian-files.tsv) lists source package, source version, filename, byte count and SHA-256 in tab-separated columns without a header. It includes build tools. The same file may be referenced by more than one source record. The 451 versions correspond to 1,447 distinct files. The two numbered Debian tar files are independent archives. Extract both into the same new directory and run `python3 -I -B tools/check_sources.py DIRECTORY` from the checkout. This checks content against the inventory, without running package code.
+[Debian files](debian-files.tsv) lists source package, source version, filename, byte count and SHA-256 in tab-separated columns without a header. It includes build tools. The same file may be referenced by more than one source record. The 450 versions correspond to 1,445 distinct files. The two numbered Debian tar files are independent archives. Extract both into the same new directory and run `python3 -I -B tools/check_sources.py DIRECTORY` from the checkout. This checks content against the inventory, without running package code.
 
-## Supplemental files for RC 1
+## Supplemental files for RC 2
 
 The Debian signing package refers to a separate kernel build. `fish3-kernel-sources.tar` supplies the Linux 6.12.118-1 source for that build, including the original tarball, Debian changes and source control file. Keep it separate from the numbered archives. `fish3-boot-notices.tar` contains additional notices for boot components.
 
-[RC 1 checksums](rc1.sha256) cover all 12 uploaded files, including the original checksum list and both supplemental checksum files. To check the entire set, run `sha256sum -c /path/to/fish3/sources/rc1.sha256` from the download directory. The original `SHA256SUMS` predates the supplemental files.
+[RC 2 checksums](rc2.sha256) cover both ZIPs, source archives, notices and checksum files. From the directory containing the 12 downloads, run `sha256sum -c /path/to/fish3/sources/rc2.sha256`. The [download checklist](rc2-downloads.sha256) is also supplied as `SHA256SUMS`. Verify the image files after extraction with [these IMG checksums](rc2-images.sha256).
 
 ## Graphics and licensing
 
@@ -40,7 +40,7 @@ Fish³ uses the SIL Open Font License 1.1 option for this font. Include this cre
 
 ### Firmware and proprietary software
 
-**Redistribution review for RC 1.** Keep these images and the associated Debian archives private pending clarification of the [Broadcom firmware terms](https://sources.debian.org/src/bluez-firmware/1.2-13/debian/copyright/) and the Octasic agreement in `dahdi-firmware`. Both images include `BCM2033-FW.bin`, `BCM2033-MD.hex` and `/usr/share/doc/bluez-firmware/BCM-LEGAL.txt`. The permission refers to distribution with the BlueZ tools. RC 1 includes firmware alone and does not provide a Bluetooth pairing utility. The Octasic file is `/usr/share/dahdi/OCT6104E-256D.ima`. Debian describes verbatim redistribution as permitted, but the underlying agreement in `/usr/share/doc/dahdi-firmware-nonfree/copyright` names Xorcom. Both sets of firmware also occur in the source downloads. Availability from a Debian mirror does not establish permission for every downstream bundle. Other vendor firmware may be restricted to use with the corresponding hardware. Keep binaries intact and include their terms. Do not imply vendor endorsement.
+RC 2 omits `bluez-firmware` and `dahdi-firmware-nonfree` from the final images and their source archives. The intermediate Debian build can still contain them. Bluetooth kernel drivers remain, but adapters that require the omitted firmware may not work. The appliance has no Bluetooth pairing utility. Other device firmware may be restricted to the corresponding hardware. Preserve binaries, notices, disclaimers and applicable terms. Do not imply vendor endorsement.
 
 Marine Aquarium 3 is a separate user download. Never redistribute the installer, installed program, personalized state or registration files with Fish³. The default is `accept_eula=false`. See [first-run review and consent](../setup.md) before changing it.
 

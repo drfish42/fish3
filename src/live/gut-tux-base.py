@@ -174,7 +174,8 @@ def exact_purge(plan, names):
 
 
 def purge_unused_packages(root):
-    # Network-only firmware; mixed storage/audio/graphics firmware stays.
+    # Exclude two optional firmware packages from redistributable images.
+    # Keep the Bluetooth kernel stack and mixed storage/audio/graphics firmware.
     names = [
         "dhcpcd-base", "wget", "b43-fwcutter", "firmware-b43-installer",
         "firmware-b43legacy-installer", "firmware-ath9k-htc",
@@ -182,7 +183,7 @@ def purge_unused_packages(root):
         "firmware-brcm80211", "firmware-carl9170", "firmware-ipw2x00",
         "firmware-iwlwifi", "firmware-libertas", "firmware-marvell-prestera",
         "firmware-myricom", "firmware-netronome", "firmware-netxen",
-        "firmware-zd1211",
+        "firmware-zd1211", "bluez-firmware", "dahdi-firmware-nonfree",
     ]
     # Keep ifupdown (loopback) and rsync (local copying), even though
     # APT permits removing them. Preserve mixed-purpose firmware.
