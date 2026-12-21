@@ -1,8 +1,4 @@
 # Fish³
-<Human>
-
-
-</Human>
 
 Turn an old PC and a spare screen into an offline aquarium. Fish³ boots straight into Marine Aquarium 3. If you’ve been using a Roku for an aquarium, try Fish³ on a spare desktop or laptop, a thin client, a NUC or an x86 compute stick.
 
