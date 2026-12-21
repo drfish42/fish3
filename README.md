@@ -1,10 +1,12 @@
 # Fish³
 
-This sentence and the next couple paragraphs were written by a human. 
+This sentence and the next few paragraphs were written by a human. 
 
-Hi, I've been a big fan of the SereneScreen aquarium for over 25 years. I've hung out on the [fan forum](https://sereneforum.feldoncentral.com/index.php) that entire time and I've done cool projects like [this Rock Pi X aquarium](https://hothardware.com/reviews/rock-pi-x-digital-mini-aquarium-project) before. This project is an extension of that fandom and a fun low-stakes learning experiment.
+Hi, I've been a big fan of the SereneScreen aquarium for over 25 years. I've hung out on the [fan forum](https://sereneforum.feldoncentral.com/index.php) that entire time and I've done cool projects like [this Rock Pi X aquarium](https://hothardware.com/reviews/rock-pi-x-digital-mini-aquarium-project) before (yes, that build runs on Fish³ now). This project is an extension of that fandom and a fun low-stakes learning experiment for me.
 
-After the news of Jim cutting ties with Roku made so many headlines, I started thinking about simple ways for folks to get MA3 back on their TVs. I ended up here, two images for flash drives (one live boot and one installer, seperated for safety) that could turn just about any PC into a dedicated MA3 appliance. The AIs have spelled out the details on this repo, so I won't preempt them here too much, but suffice to say that for about $35 you can probably have a better looking version of MA3 running than Roku ever delivered. Oh, and because I'm a big nerd, there's an Art Deco-ish GUI and some fairly sophisticated performance testing built in that should automatically select the best renderer and resolution to use for whatever computer and screen combination you put together. Also, networking has been stripped out of the images so this thing doesn't become some kind of security time bomb when it becomes massively out of date. 
+After the news of Jim cutting ties with Roku made so many headlines, I started thinking about simple ways for folks to get MA3 back on their TVs. I ended up here, two images for flash drives (one live boot and one installer, separated for safety) that could turn just about any PC into a dedicated MA3 appliance. The AIs have spelled out the details on this repo, so I won't preempt them here too much, but suffice to say that for about $35 in hardware you can probably have a better-looking version of MA3 running than Roku ever delivered.
+
+Oh, and because I'm a big nerd, there's an Art Deco-ish GUI and some fairly sophisticated performance testing built in that should automatically select the best renderer and resolution to use for whatever computer and screen combination you put together. Also, networking has been stripped out of the images so this thing doesn't become some kind of security time bomb when it becomes massively out of date. There's also support for round screens (including a fully circle-friendly GUI), but I haven't tested it on round hardware. Yet.
 
 Everything else you read from here on was written by an LLM (ChatGPT and Claude collaborated on this project as part of my experiment).
 
