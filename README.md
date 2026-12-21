@@ -10,18 +10,24 @@ Oh, and because I'm a big nerd, there's an Art Deco-ish GUI and some fairly soph
 
 Everything else you read from here on was written by an LLM (ChatGPT and Claude collaborated on this project as part of my experiment).
 
-Turn an old PC and a spare screen into an offline aquarium. Fish³ boots straight into Marine Aquarium 3. If you’ve been using a Roku for an aquarium, try Fish³ on a spare desktop or laptop, a thin client, a NUC or an x86 compute stick.
+## Getting started
 
-**Automatic graphics setup.** On first start, Fish³ benchmarks the available renderers and picks the fastest one that passes a visual check. It then looks for the highest resolution that keeps the aquarium running smoothly, aiming for up to 60 FPS.
+Have a spare [64-bit x86 PC](hardware.md) and a USB stick? Try **Live** first. It runs from the stick and leaves internal disks alone. You can even use a PC with no internal drive.
 
-Both USB images are in testing. Downloads will be available under [Releases](https://github.com/drfish42/fish3/releases).
+1. Download `fish3-live.zip` and `SHA256SUMS` from [Releases](https://github.com/drfish42/fish3/releases).
+2. Follow the [setup guide](setup.md) to verify the download and write the image to the USB stick. **This erases the stick.**
+3. Copy the [Marine Aquarium 3 installer](https://www.serenescreen.com/) to **FISHTANKCFG** as `MarineAquarium3.exe`. Leave `license.txt` empty for demo mode or add your registration key.
+4. Boot the PC from the stick and leave it plugged in while Live is running.
 
-- **Live** runs from USB and leaves internal disks alone. You can skip internal storage entirely if you leave the USB stick plugged in.
-- **Installer** requires UEFI and a keyboard. It **erases the entire selected internal disk**.
-
-For either image, copy the [Marine Aquarium 3 installer](https://www.serenescreen.com/) to **FISHTANKCFG** as `MarineAquarium3.exe`.
+**Prefer an internal drive?** Download `fish3-installer.zip` instead. The [Installer](setup.md#install-on-an-internal-disk) requires UEFI and a keyboard. It **erases the entire selected internal disk**.
 
 **Want to start without a mouse or keyboard?** If you’ve read and agree to the Marine Aquarium 3 license, set `accept_eula=true` under `[setup]` in `settings.ini` before booting. This works for Live with automatic USB boot and for the aquarium after installation.
+
+## What to expect on first boot
+
+The screen may go blank a few times while Fish³ tests the graphics. It checks the picture as well as the frame rate. In [these test results](screenshots/graphics.png), the fastest renderer draws the scene incorrectly, so Fish³ skips it.
+
+Fish³ picks the fastest renderer that passes the visual check, then looks for the highest resolution that runs smoothly, aiming for up to 60 FPS.
 
 [Setup guide](setup.md) · [Hardware](hardware.md) · [Source](SOURCE.md) · [License](LICENSE.md)
 
